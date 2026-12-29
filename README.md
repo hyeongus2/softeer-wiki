@@ -6,6 +6,7 @@
 
 ## 회고
 - [2026-12-28](retrospective/2026-12-28.md)
+- [2026-12-29](retrospective/2026-12-29.md)
 
 ## 학습 정리
 - [데이터 모델링](til/data-modeling.md)
@@ -13,3 +14,4 @@
 
 ## 미션
 - [W1M0 - SQL Tutorial](missions/w1m0.md)
+- [W1M1 - 공유 자전거 논리 모델링](missions/w1m1.md)
