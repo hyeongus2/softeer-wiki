@@ -209,6 +209,9 @@ ORDER BY 상품수 DESC, CategoryID;
 예를 들어 Austria 고객은 Ernst Handel과 Piccolo und mehr 두 명이다. `GROUP BY Country`로 묶으면 Austria는 한 줄이 되는데, `CustomerName`에 둘 중 누구를 쓸지 알 수 없다.
 이때 SQLite는 오류 없이 한 명을 골라 보여 주고, MySQL은 기본 설정에서 오류를 낸다.
 
+기준은 "한 묶음 안에서 이 값이 반드시 하나인가"다. MySQL에서 PK인 회원 번호로 묶으면 회원 이름은 그대로 써도 된다. 번호 하나에 이름이 하나뿐이기 때문이다.
+반대로 이름으로 묶으면 동명이인의 데이터가 섞이므로, 사람별로 집계할 때는 번호로 묶는다.
+
 ### 6. 표 연결: JOIN
 
 두 표를 같은 값(키)으로 연결한다.
@@ -252,6 +255,9 @@ LIMIT 3;
 | Buchanan | 11 |
 
 여기서 `COUNT(*)`를 쓰면 West도 1이 된다. 짝이 없어도 행은 하나 남기 때문이다. 그 행의 `o.OrderID`는 `NULL`이라 `COUNT(o.OrderID)`로 세면 0이 된다.
+
+`SUM`은 다르다. [W1M2](../missions/w1m2.md)의 `orders` 표로 회원별 총금액을 구할 때, 더할 값이 없으면 0이 아니라 `NULL`이 나오므로 `COALESCE(SUM(o.amount), 0)`으로 바꾼다.
+`COUNT`에는 `COALESCE`를 쓰지 않는다. `COUNT(COALESCE(o.quantity, 0))`은 `NULL`을 0으로 바꿔서 세기 때문에 주문이 없어도 1이 된다.
 
 ```sql
 -- 짝이 없는 것만 찾기: 주문을 한 건도 받지 않은 직원
@@ -414,12 +420,11 @@ LIMIT 4;
 
 ### 9. 자주 쓰는 함수
 
-SQLite 칸은 실행한 결과다. MySQL 칸은 8.4 공식 문서로 확인했고, 아직 실행해 보지 않았다.
-TODO: W1M2에서 MySQL을 설치한 뒤 확인하기
+SQLite와 MySQL 8.4에서 모두 실행해 확인했다. 날짜 차이만 SQLite는 `2.0`, MySQL은 `2`로 나오고 나머지 결과는 같다.
 
 | 종류 | 하는 일 | SQLite | 결과 | MySQL |
 |---|---|---|---|---|
-| 문자 | 공백 없애기 | `TRIM('  ab ')` | `ab` | `TRIM('  ab ')` |
+| 문자 | 앞뒤 공백 없애기 | `TRIM('  ab ')` | `ab` | `TRIM('  ab ')` |
 | 문자 | 일부만 자르기 (첫 글자가 1번) | `SUBSTR('softeer', 1, 4)` | `soft` | `SUBSTRING('softeer', 1, 4)` |
 | 문자 | 바꾸기 | `REPLACE('a-b', '-', '/')` | `a/b` | `REPLACE('a-b', '-', '/')` |
 | 문자 | 대문자로 (소문자는 `LOWER`) | `UPPER('ab')` | `AB` | `UPPER('ab')` |
@@ -492,6 +497,8 @@ SELECT * FROM practice;
 | 3 | 다 | NULL |
 
 `UPDATE`와 `DELETE`에서 `WHERE`를 빼면 **모든 행**이 바뀌거나 지워진다. 같은 `WHERE`로 `SELECT`를 먼저 해서 대상을 확인한다.
+
+타입, 제약조건, 외래키, 트랜잭션은 [MySQL](mysql.md)에 정리했다.
 
 ## SQLite와 MySQL
 
