@@ -11,6 +11,8 @@
 ## 학습 정리
 - [데이터 모델링](til/data-modeling.md)
 - [SQL 정리](til/sql.md)
+- [MySQL](til/mysql.md)
+- [리눅스 서버와 네트워크](til/linux-server.md)
 - [파이썬 실행 환경](til/python.md)
 - [Git과 GitHub](til/git.md)
 - [맥북 처음 쓸 때](til/macbook.md)
@@ -18,3 +20,4 @@
 ## 미션
 - [W1M0 - SQL Tutorial](missions/w1m0.md)
 - [W1M1 - 공유 자전거 논리 모델링](missions/w1m1.md)
+- [W1M2 - 가상 리눅스에 MySQL 설치](missions/w1m2.md)
