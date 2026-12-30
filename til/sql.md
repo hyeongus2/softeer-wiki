@@ -256,7 +256,7 @@ LIMIT 3;
 
 여기서 `COUNT(*)`를 쓰면 West도 1이 된다. 짝이 없어도 행은 하나 남기 때문이다. 그 행의 `o.OrderID`는 `NULL`이라 `COUNT(o.OrderID)`로 세면 0이 된다.
 
-`SUM`은 다르다. 더할 값이 없으면 0이 아니라 `NULL`이 나오므로 `COALESCE(SUM(o.amount), 0)`으로 바꾼다.
+`SUM`은 다르다. [W1M2](../missions/w1m2.md)의 `orders` 표로 회원별 총금액을 구할 때, 더할 값이 없으면 0이 아니라 `NULL`이 나오므로 `COALESCE(SUM(o.amount), 0)`으로 바꾼다.
 `COUNT`에는 `COALESCE`를 쓰지 않는다. `COUNT(COALESCE(o.quantity, 0))`은 `NULL`을 0으로 바꿔서 세기 때문에 주문이 없어도 1이 된다.
 
 ```sql
@@ -424,7 +424,7 @@ SQLite와 MySQL 8.4에서 모두 실행해 확인했다. 날짜 차이만 SQLite
 
 | 종류 | 하는 일 | SQLite | 결과 | MySQL |
 |---|---|---|---|---|
-| 문자 | 공백 없애기 | `TRIM('  ab ')` | `ab` | `TRIM('  ab ')` |
+| 문자 | 앞뒤 공백 없애기 | `TRIM('  ab ')` | `ab` | `TRIM('  ab ')` |
 | 문자 | 일부만 자르기 (첫 글자가 1번) | `SUBSTR('softeer', 1, 4)` | `soft` | `SUBSTRING('softeer', 1, 4)` |
 | 문자 | 바꾸기 | `REPLACE('a-b', '-', '/')` | `a/b` | `REPLACE('a-b', '-', '/')` |
 | 문자 | 대문자로 (소문자는 `LOWER`) | `UPPER('ab')` | `AB` | `UPPER('ab')` |
